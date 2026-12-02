@@ -99,7 +99,7 @@ class LaunchArgumentsBase:
 
 
         """
-        annotations = getattr(self, '__annotations__', {})
+        annotations = getattr(type(self), '__annotations__', {})
         for attr, type_ in annotations.items():
             launch_description.add_action(getattr(self, attr))
         return
